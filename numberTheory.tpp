@@ -1,37 +1,7 @@
-/* numberTheory.cpp */
-// Author: Mateo
-
 #include <cmath>
 #include <climits>
 
 template<class X>
-/** bug 6 bool isPrime(const X& x)
-{
-   if(x < 2)
-   {
-      return false;
-   }
-   else if(x == 2)
-   {
-      return true;
-   }
-   else
-   {
-      if(x % 2 == 0)
-      {
-      for(X i = 5; i * i <= x; i+=2)
-      {
-	 if(x%i == 0)
-	 {
-	    return false;
-	 }
-      }
-      return true;
-   }
-   }
-   return false;
-} **/ //BUG 6: The isPrime function has a logical error in the even number check. It only checks if x is equal to 2, but it should also check if x is even (i.e., x % 2 == 0) and return false for all even numbers greater than 2. The correct implementation should be as follows:
- template<class X>
 bool isPrime(const X& x)
 {
    if (x < 2)
@@ -99,10 +69,12 @@ X modPower(const X& base, const X& exponent, const X& modulo)
 }
 
 
-template <class X>
+/**template <class X>
 void WasteTimeAndBeSlow(X x) {
 	int num = 0;
 	for(int i = INT_MAX; i > 2; i--){
 		num = num * i;
 	}
-}
+}**/ 
+
+// THIS just slows the program down to make it easier to see the output. It is not necessary for the program to work correctly.
