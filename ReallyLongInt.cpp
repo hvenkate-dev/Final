@@ -19,7 +19,7 @@ ReallyLongInt::ReallyLongInt()
    numDigits = 1;
 }
 
-ReallyLongInt::ReallyLongInt(long long num)
+/*** ReallyLongInt::ReallyLongInt(long long num)
 {
    isNeg = false;
    if(num < 0)
@@ -46,6 +46,32 @@ ReallyLongInt::ReallyLongInt(long long num)
       digits = d;
    }
    
+}BUG 2 **/ 
+
+ReallyLongInt::ReallyLongInt(long long num)
+{
+   isNeg = num < 0;
+
+   // Compute the magnitude without overflowing for LLONG_MIN.
+   unsigned long long magnitude = static_cast<unsigned long long>(num);
+   if (isNeg)
+   {
+      magnitude = 0ULL - magnitude;
+   }
+
+   numDigits = 1;
+   for (unsigned long long remaining = magnitude; remaining >= 10; remaining /= 10)
+   {
+      ++numDigits;
+   }
+
+   unsigned* d = new unsigned[numDigits];
+   for (unsigned i = numDigits; i > 0; --i)
+   {
+      d[i - 1] = magnitude % 10;
+      magnitude /= 10;
+   }
+   digits = d;
 }
 
 ReallyLongInt::ReallyLongInt(const string& numString)
