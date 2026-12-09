@@ -435,11 +435,17 @@ ReallyLongInt ReallyLongInt::sub(const ReallyLongInt& other) const
    return result;
 }
 
-ReallyLongInt operator-(const ReallyLongInt& x, const ReallyLongInt& y)
+/** ReallyLongInt operator-(const ReallyLongInt& x, const ReallyLongInt& y)
 {
    return x.add(y);
+} **/ // BUG 5: The operator- function is incorrectly calling the add method instead of the sub method. This would result in incorrect behavior when subtracting two ReallyLongInt objects, as it would perform addition instead of subtraction. The correct implementation should call the sub method to perform subtraction.
+
+ReallyLongInt operator-(const ReallyLongInt& x, const ReallyLongInt& y)
+{
+   return x.sub(y);
 }
 
+//BUG 5Fixed
 ReallyLongInt& ReallyLongInt::operator-=(const ReallyLongInt& other)
 {
    *this = *this - other;
