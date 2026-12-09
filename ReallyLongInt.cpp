@@ -148,11 +148,16 @@ void ReallyLongInt::removeLeadingZeros(unsigned* x, unsigned& xSize) const
    }   
 }
 
-ReallyLongInt::~ReallyLongInt()
+/** ReallyLongInt::~ReallyLongInt()
 {
    this->digits = nullptr;
    delete this->digits;
-}
+} BUG 3 **/
+//The first line erases the pointer to the digit array. The second line then deletes a null pointer, which does nothing. The consequence is that the program loses the allocated memory each time one of these objects is destroyed. All assertions can pass while the program still leaks memory.
+ReallyLongInt::~ReallyLongInt()
+{
+   delete[] digits;
+}//Fixed Destructor
 
 bool ReallyLongInt::absGreater(const ReallyLongInt& other) const
 {
