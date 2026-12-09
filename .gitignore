@@ -1,0 +1,12 @@
+
+/decrypt
+/encrypt
+/keygen
+/ReallyLongIntTests
+/numberTheoryTests
+*.o
+*.gcno
+*.gcda
+*.gcov
+*.key
+*:Zone.Identifier
