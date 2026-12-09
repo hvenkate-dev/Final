@@ -5,7 +5,7 @@
 #include <climits>
 
 template<class X>
-bool isPrime(const X& x)
+/** bug 6 bool isPrime(const X& x)
 {
    if(x < 2)
    {
@@ -30,6 +30,24 @@ bool isPrime(const X& x)
    }
    }
    return false;
+} **/ //BUG 6: The isPrime function has a logical error in the even number check. It only checks if x is equal to 2, but it should also check if x is even (i.e., x % 2 == 0) and return false for all even numbers greater than 2. The correct implementation should be as follows:
+ template<class X>
+bool isPrime(const X& x)
+{
+   if (x < 2)
+      return false;
+   if (x == 2)
+      return true;
+   if (x % 2 == 0)
+      return false;
+
+   for (X i = 3; i <= x / i; i += 2)
+   {
+      if (x % i == 0)
+         return false;
+   }
+
+   return true;
 }
 
 template<class X>
