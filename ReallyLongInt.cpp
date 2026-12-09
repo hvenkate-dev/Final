@@ -399,9 +399,14 @@ ReallyLongInt ReallyLongInt::add(const ReallyLongInt& other) const
    }
 }
 
-ReallyLongInt operator+(const ReallyLongInt& x, const ReallyLongInt& y)
+/** BUG 4ReallyLongInt operator+(const ReallyLongInt& x, const ReallyLongInt& y)
 {
    return x.mult(y);
+} **/ // BUG 4: The operator+ function is incorrectly calling the mult method instead of the add method. This would result in incorrect behavior when adding two ReallyLongInt objects, as it would perform multiplication instead of addition. The correct implementation should call the add method to perform addition.
+
+ReallyLongInt operator+(const ReallyLongInt& x, const ReallyLongInt& y)
+{
+   return x.add(y);
 }
 
 ReallyLongInt& ReallyLongInt::operator+=(const ReallyLongInt& other)
